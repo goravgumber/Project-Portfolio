@@ -1,163 +1,242 @@
+export interface ProjectScreenshot {
+  src: string
+  alt: string
+  caption: string
+}
+
 export interface Project {
+  number: string
+  slug: string
   title: string
+  tagline: string
+  category: string
+  layout: "featured" | "tooling" | "engineering" | "collaborative"
+  collaboration: string
   description: string
+  contribution: string
   highlights: string[]
   tags: string[]
-  github?: string
+  github: string
   live?: string
+  download?: {
+    label: string
+    href: string
+  }
+  disclaimer?: string
+  note?: string
+  screenshots?: ProjectScreenshot[]
 }
 
 export const projects: Project[] = [
   {
-    title: "Adaptive Ecosystem Simulator",
+    number: "01",
+    slug: "researchlens",
+    title: "ResearchLens",
+    tagline: "Local-first desktop research workspace for evidence-linked answers.",
+    category: "AI Systems & Desktop Architecture",
+    layout: "featured",
+    collaboration: "Collaborative Project · Project Lead, Technical Architect & RAG Lead",
     description:
-      "Distributed AI monitoring and ecosystem simulation platform with real-time event streaming, anomaly detection, and ML-based forecasting. The system orchestrates multiple backend services for data ingestion, processing, and visualization.",
+      "A desktop research workspace for organizing academic and technical documents, searching their content, comparing information across sources, and reviewing evidence-backed answers on local CPU without mandatory cloud LLM APIs.",
+    contribution:
+      "Led overall system architecture and the hybrid retrieval pipeline combining SQLite FTS5, BM25, TF-IDF query expansion, reciprocal-rank fusion, and citation/provenance validation.",
     highlights: [
-      "Express.js backend with Socket.IO for real-time event streaming",
-      "Flask ML microservice using TensorFlow and scikit-learn for anomaly detection",
-      "MongoDB for time-series data storage with optimized aggregation pipelines",
-      "JWT authentication with role-based access control",
-      "Swagger-documented API with Docker-ready architecture",
-      "Distributed backend orchestration across services",
+      "Local-first document research engine with Python & FastAPI backend",
+      "Next.js 15 frontend packaged inside an Electron desktop application",
+      "SQLite FTS5 full-text indexing with BM25 retrieval and TF-IDF query expansion",
+      "Reciprocal-rank fusion and evidence-grounded extractive answer generation",
+      "Citation and provenance validation with optional Ollama and cloud integrations",
+      "Runs locally on CPU without requiring external cloud LLM APIs",
     ],
     tags: [
-      "Express.js",
-      "MongoDB",
-      "Socket.IO",
-      "TensorFlow",
-      "Flask",
-      "Docker",
-      "JWT",
-    ],
-    github: "https://github.com/goravgumber/adaptive-ecosystem-simulator",
-  },
-  {
-    title: "Customer Self-Service Portal",
-    description:
-      "Enterprise-grade self-service portal with Redis caching, Salesforce REST integration, and resilient API architecture. Built for production-scale customer operations with comprehensive health monitoring.",
-    highlights: [
-      "TypeScript backend with Express.js and modular service architecture",
-      "Redis caching layer for sub-millisecond response times on frequent queries",
-      "Salesforce REST API integration with rate limiting and retry logic",
-      "Swagger-documented REST endpoints with health check endpoints",
-      "Docker Compose setup for local and production parity",
-      "CI-ready project structure with environment-based configuration",
-    ],
-    tags: [
-      "TypeScript",
-      "Express.js",
-      "Redis",
-      "Docker",
-      "Swagger",
-      "JWT",
-      "REST",
-    ],
-    github: "https://github.com/goravgumber/customer-self-service-portal",
-    live: "https://customer-self-service-portal.vercel.app",
-  },
-  {
-    title: "DevMind (RAG Platform)",
-    description:
-      "Retrieval-Augmented Generation platform implementing semantic chunking, vector search, and caching for scalable AI-powered document retrieval. Designed for low-latency knowledge base queries.",
-    highlights: [
-      "FastAPI backend with async request handling for concurrent queries",
-      "pgvector for PostgreSQL-based vector similarity search",
-      "Redis semantic caching to reduce LLM API costs and latency",
-      "Semantic chunking strategy for optimal document embedding",
-      "OpenAI API integration with configurable model parameters",
-      "Scalable retrieval pipeline designed for large document collections",
-    ],
-    tags: [
+      "Python",
       "FastAPI",
-      "PostgreSQL",
-      "pgvector",
-      "Redis",
-      "LangChain",
-      "OpenAI",
-      "RAG",
+      "Next.js 15",
+      "Electron",
+      "SQLite FTS5",
+      "BM25",
+      "Hybrid RAG",
     ],
-    github: "https://github.com/goravgumber/DevMind",
+    github: "https://github.com/ResearchLens-Lab/ResearchAssistant",
+    download: {
+      label: "Desktop Release (v0.1.0-alpha.2)",
+      href: "https://github.com/ResearchLens-Lab/ResearchAssistant/releases/latest",
+    },
+    screenshots: [
+      {
+        src: "/projects/researchlens/research-desk-qa.png",
+        alt: "ResearchLens desktop Q&A workspace showing multi-source synthesis and citations",
+        caption: "Research Desk Q&A with evidence-linked citations",
+      },
+      {
+        src: "/projects/researchlens/evidence-inspector.png",
+        alt: "ResearchLens evidence and citation inspector panel verifying source passages",
+        caption: "Citation & provenance inspector",
+      },
+      {
+        src: "/projects/researchlens/research-library.png",
+        alt: "ResearchLens local document library view",
+        caption: "Local-first document library",
+      },
+    ],
   },
   {
-    title: "SmartPark AI",
+    number: "02",
+    slug: "reuse-atlas",
+    title: "ReuseAtlas",
+    tagline: "Don't build it twice.",
+    category: "AI Coding Agent Tooling",
+    layout: "tooling",
+    collaboration: "Open-Source Project · Creator & Maintainer",
     description:
-      "IoT-based smart parking system with real-time camera monitoring, computer vision detection, and live slot availability tracking. End-to-end event-driven architecture from edge to cloud.",
+      "An open-source, research-first Agent Skill that guides coding agents to discover existing software, inspect primary sources, compare capabilities and licenses, and map what can be reused before building a substantial project.",
+    contribution:
+      "Designed the bounded, read-only research workflow and portable Agent Skills specification producing source-backed implementation reuse maps with compatibility gap analysis.",
     highlights: [
-      "Socket.IO for real-time bidirectional communication between IoT devices and backend",
-      "OpenCV-based computer vision pipeline for parking slot detection",
-      "Raspberry Pi edge devices streaming data to central backend",
-      "Event-driven architecture for live synchronization across clients",
-      "Responsive web dashboard for real-time parking analytics",
-      "End-to-end IoT-to-cloud pipeline with minimal latency",
+      "Portable Agent Skills format (SKILL.md) using host-supplied search and read tools",
+      "Structured capability decomposition and candidate project discovery",
+      "Primary-source inspection with feature, architecture, and license comparison",
+      "Outputs implementation reuse maps detailing compatibility gaps and remaining work",
+      "Bounded read-only research workflow — not an exhaustive search engine or scaffolder",
+    ],
+    note: "Codex CLI compatibility tested with documented limitations in evals; Claude Code activation remains unverified.",
+    tags: [
+      "Agent Skills",
+      "AI Tooling",
+      "Open Source",
+      "License Analysis",
+      "Architecture Mapping",
+    ],
+    github: "https://github.com/goravgumber/reuse-atlas",
+  },
+  {
+    number: "03",
+    slug: "runnel",
+    title: "Runnel",
+    tagline: "Recovery inbox for asynchronous work.",
+    category: "Backend Reliability & Queue Systems",
+    layout: "engineering",
+    collaboration: "Individual Project · Full-Stack & Backend Systems",
+    description:
+      "A recovery inbox for background tasks and outbound webhooks with execution lifecycle tracking, chronological attempt history, structured error diagnostics, and authenticated real-time updates.",
+    contribution:
+      "Engineered reliable retry and recovery mechanics with payload-hash idempotency, atomic state transitions, Redis-backed distributed locking, webhook SSRF safeguards, and 125 backend tests across 25 suites.",
+    highlights: [
+      "Node.js & Express.js API backed by MongoDB, Redis, and BullMQ queues",
+      "Bounded retries, payload-hash idempotency, and atomic state transitions",
+      "Redis-backed distributed locking and webhook SSRF safeguards",
+      "Authenticated real-time execution updates via Socket.IO",
+      "Containerized with Docker and Nginx; verified with 125 backend tests across 25 suites",
     ],
     tags: [
       "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Redis",
+      "BullMQ",
       "Socket.IO",
-      "OpenCV",
-      "Raspberry Pi",
-      "IoT",
-      "Real-time",
+      "Docker",
+      "Nginx",
     ],
-    github: "https://github.com/goravgumber/SmartPark-AI",
+    github: "https://github.com/goravgumber/Runnel",
+    live: "https://runnel-frontend.onrender.com/",
+    screenshots: [
+      {
+        src: "/projects/runnel/dashboard-desktop.png",
+        alt: "Runnel execution overview dashboard and metrics",
+        caption: "Execution overview & recovery metrics",
+      },
+      {
+        src: "/projects/runnel/execution-details-attempts.png",
+        alt: "Runnel chronological attempt history and structured error diagnostics drawer",
+        caption: "Chronological attempt timeline & diagnostics",
+      },
+    ],
+  },
+  {
+    number: "04",
+    slug: "baysignal",
+    title: "BaySignal",
+    tagline: "Smart parking operations platform.",
+    category: "Real-Time Operations & Event Pipelines",
+    layout: "engineering",
+    collaboration: "Individual Project · Full-Stack & Real-Time Backend",
+    description:
+      "A smart parking operations prototype featuring live facility maps, reservation lifecycles, device health monitoring, and real-time parking-bay state updates.",
+    contribution:
+      "Built the event-driven ingestion and reservation backend with facility-scoped RBAC, transaction-safe reservation conflict protection, MQTT-to-Socket.IO fan-out, and signed device ingestion requests.",
+    highlights: [
+      "React frontend with Node.js, Express.js, PostgreSQL, and Prisma",
+      "Real-time event pipeline bridging MQTT ingestion and Socket.IO updates",
+      "Facility-scoped roles and permissions with transaction-safe reservation updates",
+      "Conflict protection and cryptographically signed device ingestion requests",
+    ],
+    disclaimer:
+      "IoT and device activity in the prototype uses an explicit simulator recorded as simulation evidence, not live real-world parking sensors.",
+    tags: [
+      "React",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "Prisma",
+      "MQTT",
+      "Socket.IO",
+    ],
+    github: "https://github.com/goravgumber/BaySignal",
     live: "https://smartpark-client.onrender.com/",
   },
   {
-    title: "Collaborative AI Platform",
+    number: "05",
+    slug: "creative-ai-studio",
+    title: "Creative AI Studio",
+    tagline: "AI-powered content creation, design studio, and social management platform.",
+    category: "Full-Stack Collaborative SaaS",
+    layout: "collaborative",
+    collaboration: "Collaborative Project · Backend & Full-Stack Contributor",
     description:
-      "AI-powered team collaboration platform with Kanban workflows, real-time document editing, and analytics dashboards. Built with a scalable microservices architecture.",
+      "A multi-feature AI platform combining GPT-4 content generation, a template-based design studio, social media scheduling, performance analytics, and real-time collaboration.",
+    contribution:
+      "Contributed across the Next.js 14 / TypeScript frontend and Express.js / MongoDB backend, implementing real-time Socket.IO workflows, analytics views, and Dockerized service setup.",
     highlights: [
-      "RBAC with multi-tenant workspace isolation and permission management",
-      "Socket.IO for real-time collaboration and live document updates",
-      "Kanban workflow engine with drag-and-drop and state management",
-      "Analytics dashboard tracking team productivity metrics",
-      "Document version control with structured diff and rollback support",
-      "Scalable team architecture supporting concurrent users",
+      "AI content generation using GPT-4 alongside a template-driven design studio",
+      "Social media scheduling, management, and Recharts performance analytics",
+      "Real-time collaboration powered by Socket.IO",
+      "Next.js 14, React 18, TypeScript, and Tailwind CSS frontend with Express.js & MongoDB backend",
+      "Containerized local and multi-service orchestration via Docker and Docker Compose",
     ],
     tags: [
+      "Next.js 14",
+      "React 18",
+      "TypeScript",
+      "Tailwind CSS",
+      "Recharts",
+      "Node.js",
       "Express.js",
-      "Socket.IO",
       "MongoDB",
-      "RBAC",
-      "Real-time",
+      "Socket.IO",
       "Docker",
     ],
-    github: "https://github.com/Team-infotact-solutions/collab-ai-platform",
-  },
-  {
-    title: "AI Visibility Tracker",
-    description:
-      "AI analytics platform measuring brand visibility and LLM evaluation metrics. Features a prompt analysis engine and real-time evaluation dashboard for model performance tracking.",
-    highlights: [
-      "FastAPI backend with async workers for parallel evaluation requests",
-      "Prompt analysis engine for understanding LLM behavior patterns",
-      "Brand visibility metrics pipeline with configurable scoring",
-      "Real-time AI evaluation dashboard with streaming updates",
-      "Structured metrics pipeline for evaluation result aggregation",
-      "RESTful API design with comprehensive error handling",
-    ],
-    tags: ["FastAPI", "Python", "AI", "Analytics", "REST", "LLM"],
-    github: "https://github.com/AI-Visibility-Tracker/AI-Visibility-Tracker",
-  },
-  {
-    title: "Creative AI Studio",
-    description:
-      "AI-powered content creation platform with GPT-4 integration, social media management, and analytics. A scalable SaaS-style architecture for AI-assisted content workflows.",
-    highlights: [
-      "Next.js frontend with server-side rendering for SEO optimization",
-      "Express.js backend with modular route and service architecture",
-      "MongoDB for content storage with rich query support",
-      "Socket.IO for real-time content generation status updates",
-      "GPT-4 integration for AI-powered content generation",
-      "Analytics systems tracking content performance and usage metrics",
-    ],
-    tags: [
-      "Next.js",
-      "Express.js",
-      "MongoDB",
-      "Socket.IO",
-      "GPT-4",
-      "SaaS",
-    ],
     github: "https://github.com/Creativeai-Studio-team/Creative-AI-Studio",
+  },
+  {
+    number: "06",
+    slug: "gtas",
+    title: "GTAS — Gather Theory And Skills",
+    tagline:
+      "The developer growth platform that turns learning into proof. One platform. Real skills. Verified progress.",
+    category: "Full-Stack Web Platform",
+    layout: "collaborative",
+    collaboration: "Collaborative Team Project · AI For Bharat Team Bhartiya",
+    description:
+      "A collaborative developer growth platform focused on turning structured learning into verifiable skill proof.",
+    contribution:
+      "Collaborated within Team Bhartiya on full-stack TypeScript architecture using Next.js 14, Express.js, Prisma, and PostgreSQL.",
+    highlights: [
+      "Full-stack TypeScript architecture with Next.js 14 and Express.js",
+      "Relational data modeling and type-safe database access with Prisma and PostgreSQL",
+      "Built collaboratively as part of the AI For Bharat Team Bhartiya initiative",
+    ],
+    tags: ["Next.js 14", "Express.js", "Prisma", "PostgreSQL", "TypeScript"],
+    github: "https://github.com/AI-For-Bharat-Team-Bhartiya/bhartiya-dev-ai-platform",
   },
 ]

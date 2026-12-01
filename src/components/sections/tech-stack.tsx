@@ -1,49 +1,44 @@
-"use client"
-
-import { motion } from "framer-motion"
-import { SectionHeading } from "@/components/ui/section-heading"
-import { techStack, techCategories } from "@/data/tech-stack"
-import { Cpu } from "lucide-react"
+import { SectionHeader } from "@/components/ui/section-header"
+import { skillCategories } from "@/data/tech-stack"
 
 export function TechStack() {
   return (
-    <section id="tech-stack" className="py-24 px-4 bg-surface/50">
-      <div className="mx-auto max-w-4xl">
-        <SectionHeading
-          title="Tech Stack"
-          subtitle="Languages, frameworks, tools, and infrastructure I work with."
-          icon={<Cpu className="h-4 w-4" />}
+    <section id="skills" className="py-20 sm:py-24 border-b border-border bg-card">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          number="02"
+          label="Technical Skills"
+          title="Core engineering stack"
+          subtitle="Technologies and fundamentals applied across production backend services, full-stack products, and AI retrieval systems."
         />
 
-        <div className="mt-10 space-y-8">
-          {techCategories.map((category, catIdx) => {
-            const items = techStack.filter(
-              (item) => item.category === category
-            )
-            return (
-              <motion.div
-                key={category}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.4, delay: catIdx * 0.1 }}
-              >
-                <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">
-                  {category}
+        <div className="mt-12 divide-y divide-border border-t border-b border-border">
+          {skillCategories.map((category, idx) => (
+            <div
+              key={category.id}
+              className="py-6 grid gap-4 md:grid-cols-12 md:items-baseline"
+            >
+              <div className="md:col-span-4 flex items-baseline gap-3">
+                <span className="font-mono text-xs text-accent">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <h3 className="font-display text-base font-semibold text-ink">
+                  {category.title}
                 </h3>
-                <div className="flex flex-wrap gap-2">
-                  {items.map((item) => (
-                    <span
-                      key={item.name}
-                      className="inline-flex items-center rounded-lg border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:border-accent/30 transition-colors"
-                    >
-                      {item.name}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            )
-          })}
+              </div>
+
+              <ul className="md:col-span-8 flex flex-wrap gap-2">
+                {category.items.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-md border border-border bg-background px-3 py-1.5 text-sm font-medium text-ink-secondary"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>

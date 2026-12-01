@@ -1,57 +1,51 @@
-"use client"
-
-import { motion } from "framer-motion"
-import { SectionHeading } from "@/components/ui/section-heading"
+import { SectionHeader } from "@/components/ui/section-header"
 import { personalInfo } from "@/data/info"
-import { Terminal } from "lucide-react"
 
 export function About() {
   return (
-    <section id="about" className="py-24 px-4">
-      <div className="mx-auto max-w-3xl">
-        <SectionHeading
-          title="About"
-          subtitle="A backend engineer focused on distributed systems, cloud infrastructure, and AI platforms."
-          icon={<Terminal className="h-4 w-4" />}
+    <section id="about" className="py-20 sm:py-24 border-b border-border">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          number="01"
+          label="About"
+          title="Engineering approach"
+          subtitle="Practical backend architecture, full-stack product execution, and retrieval-based AI systems."
         />
 
-        <div className="space-y-4 mt-10">
-          {personalInfo.about.map((paragraph, i) => (
-            <motion.p
-              key={i}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="text-sm text-muted-foreground leading-relaxed"
-            >
-              {paragraph}
-            </motion.p>
-          ))}
-        </div>
+        <div className="mt-12 grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="font-display text-xl sm:text-2xl font-semibold text-ink leading-snug">
+              {personalInfo.about.lead}
+            </p>
+          </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.4, delay: 0.5 }}
-          className="mt-10 rounded-xl border border-border bg-card p-4"
-        >
-          <div className="flex items-start gap-3">
-            <span className="text-accent mt-0.5 font-mono text-sm">$</span>
-            <div>
-              <p className="text-sm text-foreground font-mono mb-1">
-                cat /etc/gorav/about.txt
+          <div className="lg:col-span-7 space-y-6">
+            {personalInfo.about.paragraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className="text-base text-ink-secondary leading-relaxed"
+              >
+                {paragraph}
               </p>
-              <p className="text-xs text-muted-foreground font-mono">
-                B.Tech CSE (2023-2027) — Government Engineering College Ajmer{" "}
-                <span className="text-accent">|</span> CGPA: 8.83{" "}
-                <span className="text-accent">|</span> Linux + Docker + Cloud
-                roadmap
-              </p>
+            ))}
+
+            <div className="pt-6 grid gap-6 sm:grid-cols-2">
+              {personalInfo.about.focusAreas.map((area) => (
+                <div
+                  key={area.label}
+                  className="border-t border-border pt-4"
+                >
+                  <h3 className="text-sm font-semibold text-ink mb-1.5">
+                    {area.label}
+                  </h3>
+                  <p className="text-sm text-ink-secondary leading-relaxed">
+                    {area.detail}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

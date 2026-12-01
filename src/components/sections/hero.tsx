@@ -1,127 +1,144 @@
-"use client"
-
-import { motion } from "framer-motion"
-import { Button } from "@/components/ui/button"
-import { Download, ExternalLink, Mail } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight, FileText, Mail } from "lucide-react"
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons"
 import { personalInfo } from "@/data/info"
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-4 pt-16">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-accent/5 via-transparent to-transparent pointer-events-none" />
+    <section className="relative border-b border-border bg-editorial-grid">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <p className="font-mono text-xs sm:text-sm tracking-wide text-accent mb-5">
+              {personalInfo.positioning}
+            </p>
 
-      <div className="relative mx-auto max-w-3xl text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/50 px-3 py-1 text-xs text-muted-foreground mb-8">
-            <span className="h-1.5 w-1.5 rounded-full bg-green animate-pulse-subtle" />
-            {personalInfo.location}
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-ink leading-[1.08] mb-6">
+              {personalInfo.headline}
+            </h1>
+
+            <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-2xl mb-9">
+              {personalInfo.supportingText}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-3 text-sm font-medium text-white hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                Explore Selected Work
+                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+
+              <a
+                href={personalInfo.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md border border-border-strong bg-card px-4 py-3 text-sm font-medium text-ink hover:border-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
+                Resume
+              </a>
+
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3.5 py-3 text-sm font-medium text-ink-secondary hover:text-ink hover:border-border-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <GitHubIcon className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">GitHub</span>
+              </a>
+
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3.5 py-3 text-sm font-medium text-ink-secondary hover:text-ink hover:border-border-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <LinkedInIcon className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">LinkedIn</span>
+              </a>
+
+              <a
+                href={`mailto:${personalInfo.email}`}
+                aria-label="Send email"
+                className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3.5 py-3 text-sm font-medium text-ink-secondary hover:text-ink hover:border-border-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Email</span>
+              </a>
+            </div>
           </div>
-        </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground mb-4"
-        >
-          {personalInfo.name}
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-lg sm:text-xl text-muted-foreground mb-6 font-mono"
-        >
-          <span className="text-accent">$</span>{" "}
-          {personalInfo.role}
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.25 }}
-          className="text-sm text-muted max-w-xl mx-auto mb-10 leading-relaxed"
-        >
-          {personalInfo.tagline}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="flex flex-wrap items-center justify-center gap-3"
-        >
-          <Button asChild>
-            <a href={personalInfo.resumeUrl} download>
-              <Download className="h-4 w-4 mr-2" />
-              Resume
-            </a>
-          </Button>
-          <Button variant="outline" asChild>
-            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer">
-              <GitHubIcon className="h-4 w-4 mr-2" />
-              GitHub
-            </a>
-          </Button>
-          <Button variant="outline" asChild>
-            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer">
-              <LinkedInIcon className="h-4 w-4 mr-2" />
-              LinkedIn
-            </a>
-          </Button>
-          <Button variant="outline" asChild>
-            <a href="#contact">
-              <Mail className="h-4 w-4 mr-2" />
-              Contact
-            </a>
-          </Button>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="mt-16 flex items-center justify-center gap-2 text-xs text-muted"
-        >
-          <span className="h-px w-8 bg-border" />
-          <span className="font-mono">/* available for opportunities */</span>
-          <span className="h-px w-8 bg-border" />
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.8 }}
-          className="mt-8"
-        >
-          <a
-            href="#about"
-            className="inline-flex flex-col items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
+          <aside
+            aria-label="Engineering summary"
+            className="lg:col-span-4 rounded-lg border border-border bg-card p-6"
           >
-            <span className="text-xs font-mono">scroll</span>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              className="animate-bounce"
-            >
-              <path
-                d="M8 3v10m0 0l-4-4m4 4l4-4"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </a>
-        </motion.div>
+            <div className="flex items-center justify-between border-b border-border pb-3 mb-4">
+              <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">
+                Snapshot
+              </span>
+              <span className="font-mono text-xs text-accent">2026</span>
+            </div>
+
+            <dl className="space-y-4 text-sm">
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted mb-1">
+                  Current Role
+                </dt>
+                <dd className="font-medium text-ink">
+                  Full Stack Developer Intern · Gharpayy
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted mb-1">
+                  Education
+                </dt>
+                <dd className="text-ink-secondary">
+                  B.Tech CSE, GEC Ajmer (CGPA 8.86/10)
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted mb-1">
+                  Core Stack
+                </dt>
+                <dd className="text-ink-secondary">
+                  Node.js, Fastify, Express, FastAPI, Next.js, PostgreSQL, MongoDB, Redis
+                </dd>
+              </div>
+              <div className="pt-2 border-t border-border">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted mb-2">
+                  Featured Work
+                </dt>
+                <dd className="space-y-1.5">
+                  <a
+                    href="#project-researchlens"
+                    className="group flex items-center justify-between text-xs font-medium text-ink hover:text-accent transition-colors"
+                  >
+                    <span>01 — ResearchLens</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted group-hover:text-accent" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="#project-reuse-atlas"
+                    className="group flex items-center justify-between text-xs font-medium text-ink hover:text-accent transition-colors"
+                  >
+                    <span>02 — ReuseAtlas</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted group-hover:text-accent" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="#project-runnel"
+                    className="group flex items-center justify-between text-xs font-medium text-ink hover:text-accent transition-colors"
+                  >
+                    <span>03 — Runnel</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted group-hover:text-accent" aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
       </div>
     </section>
   )

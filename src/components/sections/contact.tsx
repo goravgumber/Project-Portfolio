@@ -1,87 +1,97 @@
-"use client"
-
-import { motion } from "framer-motion"
-import { SectionHeading } from "@/components/ui/section-heading"
-import { Button } from "@/components/ui/button"
-import { Mail, Send, MapPin } from "lucide-react"
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons"
+import { ArrowUpRight, FileText, Mail } from "lucide-react"
+import { SectionHeader } from "@/components/ui/section-header"
 import { personalInfo } from "@/data/info"
+
+const profiles = [
+  {
+    label: "GitHub",
+    handle: "@goravgumber",
+    href: personalInfo.github,
+  },
+  {
+    label: "LinkedIn",
+    handle: "gorav-gumber-9319a2342",
+    href: personalInfo.linkedin,
+  },
+  {
+    label: "LeetCode",
+    handle: "gorav_gumber",
+    href: personalInfo.leetcode,
+  },
+  {
+    label: "GeeksforGeeks",
+    handle: "goravgumber",
+    href: personalInfo.gfg,
+  },
+]
 
 export function Contact() {
   return (
-    <section id="contact" className="py-24 px-4 bg-surface/50">
-      <div className="mx-auto max-w-3xl">
-        <SectionHeading
-          title="Contact"
-          subtitle="Open to backend engineering, cloud, platform engineering, and AI systems opportunities."
-          icon={<Send className="h-4 w-4" />}
+    <section id="contact" className="py-20 sm:py-24 bg-dark text-white">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          number="06"
+          label="Contact"
+          title="Get in touch"
+          subtitle="Available for software engineering discussions, backend and full-stack collaborations, and technical inquiries."
+          dark
         />
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.4 }}
-          className="mt-10"
-        >
-          <div className="rounded-xl border border-border bg-card p-6">
-            <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-              I&apos;m currently looking for internship and full-time
-              opportunities in backend engineering, cloud infrastructure,
-              distributed systems, and AI platform development. If you&apos;re
-              working on something interesting, I&apos;d love to hear about it.
+        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-6 space-y-6">
+            <p className="text-base text-zinc-300 leading-relaxed max-w-lg">
+              The fastest way to reach me is by email. You can also explore my
+              repositories, coding profiles, or download a copy of my resume.
             </p>
 
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors group"
+                className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-5 py-3 text-sm font-medium text-white hover:bg-blue-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
               >
-                <span className="flex items-center justify-center w-9 h-9 rounded-lg border border-border bg-card group-hover:border-accent/30 transition-colors">
-                  <Mail className="h-4 w-4 text-accent" />
-                </span>
+                <Mail className="h-4 w-4" aria-hidden="true" />
                 {personalInfo.email}
               </a>
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors group"
-              >
-                <span className="flex items-center justify-center w-9 h-9 rounded-lg border border-border bg-card group-hover:border-accent/30 transition-colors">
-                  <GitHubIcon className="h-4 w-4 text-accent" />
-                </span>
-                github.com/goravgumber
-              </a>
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors group"
-              >
-                <span className="flex items-center justify-center w-9 h-9 rounded-lg border border-border bg-card group-hover:border-accent/30 transition-colors">
-                  <LinkedInIcon className="h-4 w-4 text-accent" />
-                </span>
-                linkedin.com/in/goravgumber
-              </a>
-              <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                <span className="flex items-center justify-center w-9 h-9 rounded-lg border border-border bg-card">
-                  <MapPin className="h-4 w-4 text-accent" />
-                </span>
-                {personalInfo.location}
-              </div>
-            </div>
 
-            <div className="mt-6 pt-6 border-t border-border">
-              <Button asChild className="w-full sm:w-auto">
-                <a href={`mailto:${personalInfo.email}`}>
-                  <Mail className="h-4 w-4 mr-2" />
-                  Send an Email
-                </a>
-              </Button>
+              <a
+                href={personalInfo.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md border border-dark-border bg-dark-surface px-4 py-3 text-sm font-medium text-zinc-200 hover:border-zinc-500 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              >
+                <FileText className="h-4 w-4 text-blue-400" aria-hidden="true" />
+                Resume (PDF)
+              </a>
             </div>
           </div>
-        </motion.div>
+
+          <div className="lg:col-span-6">
+            <div className="divide-y divide-dark-border border-t border-b border-dark-border">
+              {profiles.map((profile) => (
+                <a
+                  key={profile.label}
+                  href={profile.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between py-4 transition-colors hover:bg-dark-surface/60 px-2 -mx-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                >
+                  <div>
+                    <p className="text-sm font-medium text-white group-hover:text-blue-400 transition-colors">
+                      {profile.label}
+                    </p>
+                    <p className="font-mono text-xs text-zinc-400">
+                      {profile.handle}
+                    </p>
+                  </div>
+                  <ArrowUpRight
+                    className="h-4 w-4 text-zinc-500 group-hover:text-blue-400 transition-colors"
+                    aria-hidden="true"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )

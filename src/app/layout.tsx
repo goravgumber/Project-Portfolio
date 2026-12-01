@@ -1,65 +1,88 @@
-import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/sections/footer"
+import { personalInfo } from "@/data/info"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-sans-body",
   subsets: ["latin"],
+  display: "swap",
 })
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-sans-display",
   subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
 })
 
-const baseUrl = "https://goravgumber.dev"
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono-code",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+})
+
+const siteUrl = "https://project-portfolio-gorav.vercel.app"
+
+export const viewport: Viewport = {
+  themeColor: "#F8F7F4",
+  width: "device-width",
+  initialScale: 1,
+}
 
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Gorav Gumber | Backend Engineer & Cloud Systems Developer",
+    default: "Gorav Gumber — Full-Stack Developer, Backend Engineering & AI Systems",
     template: "%s | Gorav Gumber",
   },
   description:
-    "Backend engineer specializing in distributed systems, cloud-native architecture, real-time applications, and AI-integrated platforms. Building production-oriented backend systems with Node.js, Python, Docker, and cloud infrastructure.",
+    "Portfolio of Gorav Gumber, a Computer Science Engineering student and software developer building reliable backend systems, full-stack applications, and practical AI-powered products.",
   keywords: [
-    "backend engineer",
-    "distributed systems",
-    "cloud engineer",
-    "AI systems developer",
-    "Node.js",
-    "Python",
-    "Docker",
-    "TypeScript",
-    "portfolio",
     "Gorav Gumber",
+    "Full-Stack Developer",
+    "Backend Engineering",
+    "AI Systems",
+    "Node.js",
+    "Fastify",
+    "FastAPI",
+    "Next.js",
+    "TypeScript",
+    "PostgreSQL",
+    "MongoDB",
+    "Redis",
+    "Software Engineer Portfolio",
   ],
-  authors: [{ name: "Gorav Gumber" }],
+  authors: [{ name: "Gorav Gumber", url: siteUrl }],
   creator: "Gorav Gumber",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: baseUrl,
+    url: siteUrl,
     siteName: "Gorav Gumber",
-    title: "Gorav Gumber | Backend Engineer & Cloud Systems Developer",
+    title: "Gorav Gumber — Full-Stack Developer, Backend Engineering & AI Systems",
     description:
-      "Backend engineer specializing in distributed systems, cloud-native architecture, real-time applications, and AI-integrated platforms.",
+      "Computer Science Engineering student and software developer focused on reliable backend systems, full-stack applications, and practical AI-powered products.",
     images: [
       {
         url: "/og.svg",
         width: 1200,
         height: 630,
-        alt: "Gorav Gumber - Backend Engineer",
+        alt: "Gorav Gumber — Full-Stack Developer | Backend Engineering | AI Systems",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gorav Gumber | Backend Engineer & Cloud Systems Developer",
+    title: "Gorav Gumber — Full-Stack Developer, Backend Engineering & AI Systems",
     description:
-      "Backend engineer specializing in distributed systems, cloud-native architecture, real-time applications, and AI-integrated platforms.",
+      "Building reliable backend systems, full-stack applications, and practical AI-powered products.",
     images: ["/og.svg"],
   },
   robots: {
@@ -74,10 +97,31 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-16x16.svg", sizes: "16x16", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.svg",
   },
+}
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: personalInfo.name,
+  url: siteUrl,
+  email: `mailto:${personalInfo.email}`,
+  jobTitle: "Full-Stack Developer",
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Government Engineering College, Ajmer",
+  },
+  sameAs: [
+    personalInfo.github,
+    personalInfo.linkedin,
+    personalInfo.leetcode,
+    personalInfo.gfg,
+  ],
 }
 
 export default function RootLayout({
@@ -88,14 +132,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
+      className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <head>
-        <link rel="alternate" type="application/rss+xml" href="/rss.xml" />
-      </head>
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-background text-ink">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        >
+          Skip to main content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

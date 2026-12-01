@@ -1,59 +1,72 @@
-"use client"
-
-import { motion } from "framer-motion"
-import { SectionHeading } from "@/components/ui/section-heading"
+import { SectionHeader } from "@/components/ui/section-header"
 import { experiences } from "@/data/experience"
-import { Briefcase } from "lucide-react"
 
 export function Experience() {
-  const exp = experiences[0]
-
   return (
-    <section id="experience" className="py-24 px-4">
-      <div className="mx-auto max-w-3xl">
-        <SectionHeading
-          title="Experience"
-          subtitle="Professional engineering work and internships."
-          icon={<Briefcase className="h-4 w-4" />}
+    <section id="experience" className="py-20 sm:py-24 border-b border-border">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          number="03"
+          label="Experience"
+          title="Production engineering experience"
+          subtitle="Building and maintaining backend services, APIs, and full-stack workflows in team environments."
         />
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.4 }}
-          className="mt-10"
-        >
-          <div className="relative border-l border-border pl-6 pb-2">
-            <div className="absolute left-0 top-0 -translate-x-1/2 w-3 h-3 rounded-full bg-accent border-2 border-background" />
+        <div className="mt-12 space-y-10">
+          {experiences.map((exp) => (
+            <article
+              key={`${exp.company}-${exp.duration}`}
+              className="grid gap-6 lg:grid-cols-12 border-t border-border pt-8 first:border-t-0 first:pt-0"
+            >
+              <div className="lg:col-span-4 space-y-2">
+                <div className="flex items-center gap-2.5">
+                  <h3 className="font-display text-xl font-bold text-ink">
+                    {exp.company}
+                  </h3>
+                  {exp.current && (
+                    <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                      Current
+                    </span>
+                  )}
+                </div>
+                <p className="text-sm font-medium text-ink-secondary">
+                  {exp.role}
+                </p>
+                <p className="font-mono text-xs text-ink-muted">
+                  {exp.location} · {exp.duration}
+                </p>
+              </div>
 
-            <div className="mb-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-              <h3 className="text-base font-semibold text-foreground">
-                {exp.role}
-              </h3>
-              <span className="text-xs text-muted-foreground font-mono">
-                {exp.duration}
-              </span>
-            </div>
-            <p className="text-sm text-accent mb-4">{exp.company}</p>
+              <div className="lg:col-span-8 space-y-5">
+                <ul className="space-y-2.5">
+                  {exp.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-sm sm:text-base text-ink-secondary leading-relaxed"
+                    >
+                      <span
+                        className="mt-2.5 h-1.5 w-1.5 rounded-full bg-accent shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
 
-            <ul className="space-y-2">
-              {exp.highlights.map((highlight, i) => (
-                <motion.li
-                  key={i}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.3, delay: i * 0.05 }}
-                  className="text-sm text-muted-foreground leading-relaxed flex items-start gap-2"
-                >
-                  <span className="text-accent mt-1.5 h-1 w-1 rounded-full bg-accent flex-shrink-0" />
-                  {highlight}
-                </motion.li>
-              ))}
-            </ul>
-          </div>
-        </motion.div>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {exp.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded border border-border bg-card px-2.5 py-0.5 font-mono text-[11px] text-ink-secondary"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )
