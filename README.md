@@ -1,47 +1,41 @@
-<div align="center">
-  <br />
-  <h1>gorav.dev</h1>
-  <p>
-    <strong>Backend Engineer · Cloud & Distributed Systems · AI Systems Developer</strong>
-  </p>
-  <p>
-    <a href="https://project-portfolio-gorav.vercel.app/">Live Site</a> ·
-    <a href="mailto:goravgumberg@gmail.com">Email</a> ·
-    <a href="https://linkedin.com/in/gorav-gumber-9319a2342">LinkedIn</a>
-  </p>
-  <br />
-</div>
+# Gorav Gumber — Engineering Portfolio
 
----
+Personal portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS v4**.
 
-Personal portfolio built with **Next.js**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
-
-Minimalist, dark-themed, engineering-focused. Designed to reflect a backend/systems engineering mindset — clean architecture, modular components, and performance-first delivery.
+Live site: [https://project-portfolio-gorav.vercel.app/](https://project-portfolio-gorav.vercel.app/)
 
 ## Sections
 
-- **Hero** — Terminal-styled intro with location, role, and CTA links
-- **About** — Background, interests, and engineering focus areas
-- **Tech Stack** — Categorized skills: Languages, Backend & APIs, Databases & Infrastructure, AI & Systems, Developer Tools
-- **Experience** — Software Developer Intern at Infotact Solutions
-- **Featured Projects** — 7 projects with architecture descriptions, tech tags, GitHub, and live links
-- **Engineering Philosophy** — 6 principles that guide how I build systems
-- **Open Source** — GitHub presence, 100DaysOfReact, learning roadmap
-- **Contact** — Email, GitHub, LinkedIn, location
+- **Hero** — Positioning, summary headline, primary links, and an engineering snapshot.
+- **01 / About** — Engineering focus across backend APIs, data reliability, retrieval systems, and full-stack delivery.
+- **02 / Technical Skills** — Categorized stack across Languages, CS Fundamentals, Frontend, Backend, Databases & ORM, AI & Retrieval, Infrastructure & Deployment, and Developer Tools.
+- **03 / Experience** — Full Stack Developer Intern at **Gharpayy** and Software Development Intern at **Infotact Solutions**.
+- **04 / Selected Projects** — Multi-layout showcase featuring:
+  1. **ResearchLens** — Offline-first desktop research workspace (Project Lead, Technical Architect & RAG Lead)
+  2. **ReuseAtlas** — Portable, read-only Agent Skill for implementation reuse mapping
+  3. **Runnel** — Recovery inbox for asynchronous work and webhooks
+  4. **BaySignal** — Smart parking operations prototype
+  5. **Creative AI Studio** — Collaborative AI content, design, and analytics platform
+  6. **GTAS — Gather Theory And Skills** — Collaborative developer growth platform
+- **05 / Education & Achievements** — B.Tech CSE at Government Engineering College, Ajmer, verified achievements, and certifications.
+- **06 / Contact** — Direct `mailto:` link and verified developer profiles.
 
-## Tech Stack
+## Technology Stack
 
-| | |
-|---|---|
-| Framework | Next.js (App Router) |
-| Language | TypeScript |
-| Styling | Tailwind CSS v4 |
-| Animation | Framer Motion |
-| Icons | Lucide React + Custom SVG |
-| UI | shadcn/ui primitives |
-| Deployment | Vercel |
+- **Framework:** Next.js 16.2.6 (App Router)
+- **Language:** TypeScript 5
+- **Styling:** Tailwind CSS v4
+- **Icons:** Lucide React + custom SVG icons
+- **Fonts:** Plus Jakarta Sans, Inter, JetBrains Mono (`next/font/google`)
+- **Deployment:** Vercel
 
-## Running Locally
+## SEO & Accessibility
+
+- Canonical URL, Open Graph (`public/og.svg`), and Twitter card metadata
+- `Person` JSON-LD structured data, `/sitemap.xml`, and `/robots.txt`
+- Skip-to-content link, semantic landmarks, keyboard-accessible mobile menu, and `prefers-reduced-motion` support
+
+## Local Development
 
 ```bash
 npm install
@@ -50,29 +44,11 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Project Structure
+## Production Build & Checks
 
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+npm run start
 ```
-src/
-├── app/              # Pages and layout
-├── components/
-│   ├── ui/           # Reusable primitives
-│   └── sections/     # Page sections
-├── data/             # Content (edit to customize)
-└── lib/              # Utilities
-```
-
-## Customize
-
-Edit files in `src/data/` to update:
-
-- `info.ts` — Personal info, about text, engineering philosophy
-- `tech-stack.ts` — Skills and categories
-- `experience.ts` — Work experience
-- `projects.ts` — Project details
-
-Replace `public/resume.pdf` with your resume.
-
-## License
-
-MIT

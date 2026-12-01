@@ -8,7 +8,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "languages",
     title: "Languages",
-    items: ["C++", "JavaScript", "HTML5", "CSS3"],
+    items: ["C++", "Python", "JavaScript", "TypeScript", "SQL", "HTML5", "CSS3"],
   },
   {
     id: "cs-fundamentals",
@@ -34,6 +34,7 @@ export const skillCategories: SkillCategory[] = [
       "Node.js",
       "Express.js",
       "Fastify",
+      "FastAPI",
       "REST APIs",
       "WebSockets",
       "Socket.IO",
@@ -47,12 +48,25 @@ export const skillCategories: SkillCategory[] = [
     items: [
       "MongoDB",
       "PostgreSQL",
+      "SQLite / FTS5",
       "MySQL",
       "Redis",
       "Prisma",
       "Neon",
       "Supabase",
       "MongoDB Atlas",
+    ],
+  },
+  {
+    id: "ai-retrieval",
+    title: "AI & Retrieval",
+    items: [
+      "RAG",
+      "BM25",
+      "TF-IDF",
+      "Reciprocal-Rank Fusion",
+      "Ollama",
+      "LLM Integrations",
     ],
   },
   {

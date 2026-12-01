@@ -11,5 +11,10 @@ export const achievements: string[] = [
   "Maintained a 108-day coding streak.",
   "Secured Institute Rank 44 on the GFG Coding Score leaderboard.",
   "Runner-up in an inter-college hackathon.",
-  "Founded Ride Over Designs, an MSME-registered website design and development venture.",
+  "Founded Ride Over Designs, an MSME-registered website design and development venture (rideoverdesigns.in).",
+]
+
+export const certifications: string[] = [
+  "Microsoft Learn – Git & GitHub",
+  "Meta – Introduction to Front-End Development",
 ]

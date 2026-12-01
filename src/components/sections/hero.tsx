@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, FileText, Mail } from "lucide-react"
+import { ArrowDownRight, ArrowUpRight, Mail } from "lucide-react"
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons"
 import { personalInfo } from "@/data/info"
 
@@ -27,16 +27,6 @@ export function Hero() {
               >
                 Explore Selected Work
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-
-              <a
-                href={personalInfo.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border border-border-strong bg-card px-4 py-3 text-sm font-medium text-ink hover:border-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
-                Resume
               </a>
 
               <a

@@ -39,13 +39,12 @@ function ScreenshotGallery({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-ink-muted">{current.caption}</p>
         {screenshots.length > 1 && (
-          <div className="flex items-center gap-1.5" role="tablist" aria-label="Project screenshots">
+          <div className="flex items-center gap-1.5" role="group" aria-label="Project screenshots">
             {screenshots.map((shot, idx) => (
               <button
                 key={shot.src}
                 type="button"
-                role="tab"
-                aria-selected={idx === activeIndex}
+                aria-pressed={idx === activeIndex}
                 aria-label={`View screenshot ${idx + 1}: ${shot.caption}`}
                 onClick={() => setActiveIndex(idx)}
                 className={cn(
@@ -66,16 +65,18 @@ function ScreenshotGallery({
 function ProjectLinks({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <a
-        href={project.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-card px-3.5 py-2 text-xs font-medium text-ink hover:border-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      >
-        <GitHubIcon className="h-3.5 w-3.5" aria-hidden="true" />
-        Source Code
-        <ArrowUpRight className="h-3 w-3 text-ink-muted" aria-hidden="true" />
-      </a>
+      {project.github && (
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-card px-3.5 py-2 text-xs font-medium text-ink hover:border-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <GitHubIcon className="h-3.5 w-3.5" aria-hidden="true" />
+          Source Code
+          <ArrowUpRight className="h-3 w-3 text-ink-muted" aria-hidden="true" />
+        </a>
+      )}
 
       {project.live && (
         <a
@@ -298,18 +299,20 @@ export function Projects() {
                 ))}
               </div>
 
-              <div className="pt-1">
-                <a
-                  href={reuseAtlas.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md bg-white px-4 py-2 text-xs font-semibold text-ink hover:bg-blue-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-                >
-                  <GitHubIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                  Inspect Skill Repository
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
+              {reuseAtlas.github && (
+                <div className="pt-1">
+                  <a
+                    href={reuseAtlas.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md bg-white px-4 py-2 text-xs font-semibold text-ink hover:bg-blue-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  >
+                    <GitHubIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                    Inspect Skill Repository
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              )}
             </div>
 
             <div className="lg:col-span-5">

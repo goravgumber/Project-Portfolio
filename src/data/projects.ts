@@ -16,7 +16,7 @@ export interface Project {
   contribution: string
   highlights: string[]
   tags: string[]
-  github: string
+  github?: string
   live?: string
   download?: {
     label: string
@@ -47,6 +47,7 @@ export const projects: Project[] = [
       "Reciprocal-rank fusion and evidence-grounded extractive answer generation",
       "Citation and provenance validation with optional Ollama and cloud integrations",
       "Runs locally on CPU without requiring external cloud LLM APIs",
+      "Validated with 473 passing backend/engine tests, 34 frontend tests, and a strict-offline network test",
     ],
     tags: [
       "Python",
@@ -97,7 +98,7 @@ export const projects: Project[] = [
       "Structured capability decomposition and candidate project discovery",
       "Primary-source inspection with feature, architecture, and license comparison",
       "Outputs implementation reuse maps detailing compatibility gaps and remaining work",
-      "Bounded read-only research workflow — not an exhaustive search engine or scaffolder",
+      "Released v1.0.0 under the MIT license with bounded read-only research workflow",
     ],
     note: "Codex CLI compatibility tested with documented limitations in evals; Claude Code activation remains unverified.",
     tags: [
@@ -237,6 +238,5 @@ export const projects: Project[] = [
       "Built collaboratively as part of the AI For Bharat Team Bhartiya initiative",
     ],
     tags: ["Next.js 14", "Express.js", "Prisma", "PostgreSQL", "TypeScript"],
-    github: "https://github.com/AI-For-Bharat-Team-Bhartiya/bhartiya-dev-ai-platform",
   },
 ]

@@ -1,4 +1,4 @@
-import { ArrowUpRight, FileText, Mail } from "lucide-react"
+import { ArrowUpRight, Mail } from "lucide-react"
 import { SectionHeader } from "@/components/ui/section-header"
 import { personalInfo } from "@/data/info"
 
@@ -51,16 +51,6 @@ export function Contact() {
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 {personalInfo.email}
-              </a>
-
-              <a
-                href={personalInfo.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border border-dark-border bg-dark-surface px-4 py-3 text-sm font-medium text-zinc-200 hover:border-zinc-500 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-              >
-                <FileText className="h-4 w-4 text-blue-400" aria-hidden="true" />
-                Resume (PDF)
               </a>
             </div>
           </div>
