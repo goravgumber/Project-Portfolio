@@ -229,14 +229,16 @@ export const projects: Project[] = [
     layout: "collaborative",
     collaboration: "Collaborative Team Project · AI For Bharat Team Bhartiya",
     description:
-      "A collaborative developer growth platform focused on turning structured learning into verifiable skill proof.",
+      "A unified developer growth platform integrating structured learning paths, an in-browser coding IDE, community Q&A, and verified proof-of-work portfolios.",
     contribution:
-      "Collaborated within Team Bhartiya on full-stack TypeScript architecture using Next.js 14, Express.js, Prisma, and PostgreSQL.",
+      "Collaborated within Team Bhartiya (10 commits) on the full-stack TypeScript architecture using Next.js 14, Express.js, Prisma, and PostgreSQL.",
     highlights: [
-      "Full-stack TypeScript architecture with Next.js 14 and Express.js",
-      "Relational data modeling and type-safe database access with Prisma and PostgreSQL",
-      "Built collaboratively as part of the AI For Bharat Team Bhartiya initiative",
+      "Structured learning paths combining video, documentation, and practice",
+      "In-browser IDE supporting multi-language code execution and real-time feedback",
+      "Community Q&A with accepted answers, XP/streak tracking, and verified proof-of-work links",
+      "Full-stack TypeScript architecture with Next.js 14, Express.js, Prisma, and PostgreSQL",
     ],
     tags: ["Next.js 14", "Express.js", "Prisma", "PostgreSQL", "TypeScript"],
+    github: "https://github.com/AI-For-Bharat-Team-Bhartiya/bharatiya-dev-ai-platform",
   },
 ]
